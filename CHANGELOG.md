@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.36.0](https://github.com/HC-ONLINE/CiberWebScan/compare/v2.35.0...v2.36.0) (2026-12-02)
+
+
+### Features
+
+* **validators:** enhance URL validation to support IPv6 ([c11ace6](https://github.com/HC-ONLINE/CiberWebScan/commit/c11ace6e7c374bd86dde1305be769dbc3ed1f94e))
+* **validators:** enhance URL validation to support IPv6 and improve IP address checks ([02ff1ab](https://github.com/HC-ONLINE/CiberWebScan/commit/02ff1ab68a08a48cb39c9adc597038bbc8f1c83b))
+
 ## [2.35.0](https://github.com/HC-ONLINE/CiberWebScan/compare/v2.34.0...v2.35.0) (2026-11-06)
 
 
