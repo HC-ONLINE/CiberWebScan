@@ -6,6 +6,7 @@ Simple validation without external dependencies.
 
 from __future__ import annotations
 
+import ipaddress
 import os
 import re
 from pathlib import Path
@@ -59,7 +60,8 @@ def validate_url(url: str, allow_http: bool = True) -> str:
         raise ValidationError("HTTPS is required", "url")
 
     # Basic domain validation
-    domain = parsed.netloc.split(":")[0]  # Remove port
+    # Use parsed.hostname which properly handles IPv6 (returns IP without brackets)
+    domain = parsed.hostname or ""
     # Require a dot-separated domain (e.g., example.com) for public hosts,
     # but allow single-label hosts for localhost and local IPs.
     is_domain_like = bool(
@@ -80,12 +82,14 @@ def validate_url(url: str, allow_http: bool = True) -> str:
 
 
 def _is_valid_ip(ip: str) -> bool:
-    """Check if string is a valid IP address."""
-    parts = ip.split(".")
-    if len(parts) != 4:
-        return False
+    """Check if string is a valid IP address (IPv4 or IPv6)."""
+    # Handle IPv6 addresses with brackets (e.g., [::1], [2001:db8::1])
+    if ip.startswith("[") and ip.endswith("]"):
+        ip = ip[1:-1]
+
     try:
-        return all(0 <= int(part) <= 255 for part in parts)
+        ipaddress.ip_address(ip)
+        return True
     except ValueError:
         return False
 
